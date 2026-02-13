@@ -1,0 +1,179 @@
+Task 16 – Time Series Trend & Prediction
+👤 Submitted By
+
+Rajveer Singh
+Data Analyst Intern
+
+1️⃣ Introduction
+
+The objective of this task was to perform time-series forecasting to analyze historical sales trends and predict future sales values using Python.
+
+Forecasting plays a crucial role in business planning, helping organizations estimate future revenue, manage inventory, allocate budgets, and make strategic decisions.
+
+2️⃣ Dataset Overview
+
+The dataset used was the BigMart Sales Dataset, which contains product-level sales data.
+
+Key Columns:
+
+Item Identifier
+
+Item Type
+
+Item MRP
+
+Outlet Identifier
+
+Outlet Establishment Year
+
+Item Outlet Sales
+
+⚠️ The dataset did not contain a transaction date or time-based sales column.
+To simulate time-series forecasting, total sales were aggregated using the Outlet_Establishment_Year column.
+
+3️⃣ Data Preparation
+
+The following preprocessing steps were performed:
+
+Loaded the dataset using pandas.
+
+Grouped data by Outlet_Establishment_Year.
+
+Calculated total yearly sales.
+
+Converted the year index into datetime format.
+
+Assigned yearly frequency to create a proper time-series structure.
+
+Filled missing years (if any) using forward fill to avoid NaN values.
+
+This ensured a clean and structured time-series dataset for modeling.
+
+4️⃣ Trend Analysis
+
+A line plot was created to visualize yearly total sales.
+
+Observations:
+
+Sales showed fluctuations across establishment years.
+
+A noticeable trend pattern was observed.
+
+No clear seasonal pattern was detected due to yearly aggregation.
+
+The data was suitable for trend-based forecasting models.
+
+5️⃣ Train-Test Split
+
+The dataset was split into:
+
+80% Training Data
+
+20% Testing Data
+
+The split was done chronologically (time-based split) to prevent data leakage and ensure realistic model evaluation.
+
+6️⃣ Forecasting Model Used
+Model: Exponential Smoothing (Holt’s Linear Trend Method)
+
+Reason for selection:
+
+Suitable for trend-based time-series data.
+
+Effective for non-seasonal yearly data.
+
+Simple and interpretable.
+
+Due to limited time points in the dataset, manual smoothing parameters were applied to avoid convergence warnings and ensure model stability.
+
+7️⃣ Model Evaluation
+
+Two performance metrics were calculated:
+
+🔹 Mean Absolute Error (MAE)
+
+Measures the average absolute difference between actual and predicted values.
+
+🔹 Mean Absolute Percentage Error (MAPE)
+
+Measures percentage difference between actual and predicted values.
+
+Special handling was applied to:
+
+Avoid division by zero errors.
+
+Remove NaN values before metric calculation.
+
+These metrics helped evaluate forecasting accuracy.
+
+8️⃣ Future Forecast
+
+The trained model was used to forecast sales for the next 3 future years.
+
+The forecast results showed a gradual upward trend, indicating potential business growth if current patterns continue.
+
+These predictions assume:
+
+No major economic disruptions
+
+Stable market conditions
+
+Similar sales behavior as historical data
+
+9️⃣ Challenges Faced
+
+During implementation, several issues were encountered:
+
+Frequency warning due to missing time index frequency.
+
+Convergence warning due to small dataset size.
+
+NaN values introduced after assigning yearly frequency.
+
+MAPE returning NaN due to division by zero.
+
+All issues were resolved by:
+
+Assigning proper yearly frequency.
+
+Filling missing values.
+
+Using manual smoothing parameters.
+
+Applying safe MAPE calculation.
+
+🔟 Business Interpretation
+
+Forecasting helps businesses:
+
+Estimate future revenue
+
+Optimize inventory levels
+
+Improve financial planning
+
+Support expansion and investment decisions
+
+Although the dataset lacked a true time-based sales column, this project demonstrates a complete forecasting workflow from data preparation to prediction and evaluation.
+
+1️⃣1️⃣ Learning Outcomes
+
+Through this task, the following concepts were strengthened:
+
+Time-series data structuring
+
+Trend visualization
+
+Exponential smoothing modeling
+
+Time-based train-test splitting
+
+Forecast evaluation using MAE and MAPE
+
+Debugging real-world forecasting errors
+
+1️⃣2️⃣ Conclusion
+
+The forecasting model successfully captured the sales trend and generated future predictions. Despite dataset limitations, the workflow demonstrates practical time-series forecasting implementation used in real-world business analytics.
+
+This project showcases foundational forecasting skills and the ability to debug and resolve modeling challenges effectively.
